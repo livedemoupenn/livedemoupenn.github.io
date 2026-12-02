@@ -43,13 +43,22 @@
 
     .wrap { max-width: 1060px; margin: 0 auto; padding: 0 34px 96px; }
     .hero { padding: 84px 0 0; }
-    .eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
-    h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -0.018em; margin: 0; }
-    h1 em { font-style: italic; color: var(--accent-ink); }
-    .lede { font-size: 17px; line-height: 1.65; color: #3a3a36; margin: 18px 0 0; }
+    h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(35px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -0.018em; margin: 0; }
+    /* on a narrow page the title breaks between its two halves, never inside one */
+    h1 span { white-space: nowrap; }
+
+    /* who we are: one ruled row as wide as the cards below, the line on the left edge and the marks on the right
+       edge; on a narrow page the marks drop under the line */
+    .team { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 40px; margin-top: 36px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .team-label { margin: 0; font-size: 17px; font-weight: 500; }
+    .team-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 34px; }
+    .team-logos img { display: block; width: auto; }
+    /* the two marks are drawn at different proportions, so each gets the height at which their lettering looks even */
+    .team-logos .penn { height: 46px; }
+    .team-logos .jhu { height: 38px; }
 
     /* one button per demo: the whole card is the link */
-    .tasks { display: grid; gap: 18px; margin-top: 44px; }
+    .tasks { display: grid; gap: 18px; margin-top: 28px; }
     .task {
       display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 32px;
       padding: 24px 28px 26px;
@@ -75,7 +84,12 @@
     @media (max-width: 700px) {
       .wrap { padding: 0 20px 64px; }
       .hero { padding-top: 48px; }
-      .tasks { margin-top: 32px; }
+      .team { margin-top: 28px; padding: 18px 0; }
+      .team-label { font-size: 16px; }
+      .team-logos { gap: 12px 22px; }
+      .team-logos .penn { height: 38px; }
+      .team-logos .jhu { height: 32px; }
+      .tasks { margin-top: 24px; }
       .task { grid-template-columns: minmax(0, 1fr); padding: 20px 20px 22px; }
       .task h2 { font-size: 27px; }
       .go { justify-self: start; }
@@ -89,9 +103,14 @@
 <body>
   <main class="wrap">
     <header class="hero">
-      <p class="eyebrow">IARPA BENGAL</p>
-      <h1>Live <em>demos</em></h1>
-      <p class="lede">Choose a demo to open it.</p>
+      <h1><span>IARPA BENGAL</span> <span>Live Demos</span></h1>
+      <div class="team">
+        <p class="team-label">Performer Team: UPenn &amp; JHU</p>
+        <div class="team-logos">
+          <img class="penn" src="assets/logos/penn.png" alt="University of Pennsylvania" width="538" height="176">
+          <img class="jhu" src="assets/logos/jhu.png" alt="Johns Hopkins University" width="836" height="144">
+        </div>
+      </div>
     </header>
 
     <nav class="tasks" aria-label="Demos">
