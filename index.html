@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IARPA BENGAL · Live Demos</title>
+  <meta name="description" content="Live demos for the IARPA BENGAL tasks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* the same colours and typefaces as the document-reliability demo */
+    :root {
+      color-scheme: light;
+      --bg: #fbfbf9;
+      --surface: #ffffff;
+      --text: #1c1c1a;
+      --muted: #4d4d47;
+      --line: rgba(20, 20, 15, 0.09);
+      --accent: #367dbd;
+      --accent-ink: #2a6aa6;
+      --accent-line: rgba(54, 125, 189, 0.28);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.05), 0 24px 60px rgba(0, 0, 0, 0.09);
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      letter-spacing: -0.003em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 34px 96px; }
+    .hero { padding: 84px 0 0; }
+    .eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+    h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -0.018em; margin: 0; }
+    h1 em { font-style: italic; color: var(--accent-ink); }
+    .lede { font-size: 17px; line-height: 1.65; color: #3a3a36; margin: 18px 0 0; }
+
+    /* one button per demo: the whole card is the link */
+    .tasks { display: grid; gap: 18px; margin-top: 44px; }
+    .task {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 32px;
+      padding: 24px 28px 26px;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: var(--surface); box-shadow: var(--shadow);
+      color: var(--text); text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .task:hover { border-color: var(--accent-line); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .task:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    /* optional small label above a card title: <span class="task-n">…</span> before the h2 */
+    .task-n { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
+    .task h2 { font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.12; letter-spacing: -0.012em; margin: 0; text-wrap: balance; }
+    .task p { margin: 10px 0 0; max-width: 74ch; color: var(--muted); font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+    .go {
+      display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px;
+      border-radius: 11px; background: var(--text); color: #fff;
+      font-weight: 500; font-size: 14px; white-space: nowrap;
+      transition: background .2s ease, gap .2s ease;
+    }
+    .task:hover .go { background: var(--accent-ink); gap: 12px; }
+
+    @media (max-width: 700px) {
+      .wrap { padding: 0 20px 64px; }
+      .hero { padding-top: 48px; }
+      .tasks { margin-top: 32px; }
+      .task { grid-template-columns: minmax(0, 1fr); padding: 20px 20px 22px; }
+      .task h2 { font-size: 27px; }
+      .go { justify-self: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .task, .go { transition: none; }
+      .task:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">IARPA BENGAL</p>
+      <h1>Live <em>demos</em></h1>
+      <p class="lede">Choose a demo to open it.</p>
+    </header>
+
+    <nav class="tasks" aria-label="Demos">
+      <!-- Every demo is hosted elsewhere (this repository holds only this page), so each opens in a new tab -->
+      <a class="task" href="https://peterljq.github.io/bengal-task1-demo/" target="_blank" rel="noopener">
+        <div>
+          <h2>Know what documents to trust, and why</h2>
+          <p>Knowledge Information Pursuit checks the documents of a news collection against a trusted knowledge base, one question at a time, and shows the evidence behind each verdict.</p>
+        </div>
+        <span class="go">Open demo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></span>
+      </a>
+
+      <a class="task" href="https://claude.ai/artifact/VgPCjXT7gEUhWQpa3yRDh9#premise" target="_blank" rel="noopener">
+        <div>
+          <h2>Catching reasoning errors in AI models</h2>
+          <p>A judge model reads another model’s written reasoning and marks each passage where it falls into a known trap: guessing, contradicting itself, citing what it never checked.</p>
+        </div>
+        <span class="go">Open demo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></span>
+      </a>
+
+      <!-- To add a demo, copy this card, uncomment it, and fill in the link, title and line.
+      <a class="task" href="LINK" target="_blank" rel="noopener">
+        <div>
+          <h2>TITLE</h2>
+          <p>ONE LINE ABOUT THE DEMO.</p>
+        </div>
+        <span class="go">Open demo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></span>
+      </a>
+      -->
+
+      <a class="task" href="https://bengal-task4-demo.github.io/" target="_blank" rel="noopener">
+        <div>
+          <h2>Same attack, different language</h2>
+          <p>A safety monitor that reliably catches an attack in English can miss the very same attack in a low-resource language such as Hausa.</p>
+        </div>
+        <span class="go">Open demo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>
